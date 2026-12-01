@@ -178,7 +178,7 @@ prevMonthButton.addEventListener("click", function() {
 // 다음 달 버튼
 nextMonthButton.addEventListener("click", function() {
 
-    currentDate.setMonth(currentDate.getMonth() + 1);
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
 
     selectedDate = null;
 
