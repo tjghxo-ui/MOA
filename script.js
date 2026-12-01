@@ -925,10 +925,12 @@ async function checkLoginStatus() {
 
     const authSection = document.getElementById("authSection");
     const mainContent = document.getElementById("mainContent");
+    const logoutButton = document.getElementById("logoutButton");
 
     if (error || !data.user) {
         authSection.style.display = "block";
         mainContent.style.display = "none";
+        logoutButton.style.display = "none";
 
         console.log("로그인되지 않은 상태입니다.");
         return;
@@ -936,13 +938,10 @@ async function checkLoginStatus() {
 
     authSection.style.display = "none";
     mainContent.style.display = "block";
+    logoutButton.style.display = "inline-block";
 
     console.log("현재 로그인된 사용자:", data.user.email);
 }
-
-// 페이지가 열릴 때 로그인 상태 확인
-checkLoginStatus();
-renderSubjectMemos(); //
 
 // 최근 메모 목록 표시하기 (최신순 최대 3개)
 function renderRecentMemos() {
@@ -988,7 +987,10 @@ function renderRecentMemos() {
     });
 }
 
+// 초기 화면 렌더링 및 로그인 상태 확인
+renderSubjectMemos();
 renderRecentMemos();
+checkLoginStatus();
 
 // Supabase 실제 통신 테스트
 async function testSupabaseConnection() {
