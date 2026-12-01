@@ -24,14 +24,47 @@
     <a href="#" data-view="subjects">과목별</a>
     <a href="#" data-view="write">메모 작성</a>
 </nav>
+
+<button id="logoutButton">로그아웃</button>
     </header>
 
 <main class="container">
+<div id="mainContent">
+
+    </div>
 
     <!-- 공통 환영 문구 -->
     <section class="welcome">
         <h1>오늘의 강의도 모아!</h1>
         <p>강의 공지와 수업 메모를 한곳에 모아보세요.</p>
+    </section>
+
+    <!-- 로그인 영역 -->
+    <section id="authSection">
+        <h2>MOA 로그인</h2>
+
+        <div>
+            <label for="authEmail">이메일</label>
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="이메일을 입력하세요"
+            >
+        </div>
+
+        <div>
+            <label for="authPassword">비밀번호</label>
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="비밀번호를 입력하세요"
+            >
+        </div>
+
+    <button id="signUpButton">회원가입</button>
+    <button id="loginButton">로그인</button>
+    
+    <p id="authMessage"></p>    
     </section>
 
     <!-- 달력 화면 -->
@@ -207,7 +240,7 @@
     </div>
 
 </section>
-
+</div>
 </main>
 
 </body>
