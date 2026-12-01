@@ -929,7 +929,7 @@ async function checkLoginStatus() {
 
     if (error || !data.user) {
         authSection.style.display = "block";
-        mainContent.style.display = "none";
+        mainContent.style.display = "block";
         logoutButton.style.display = "none";
 
         console.log("로그인되지 않은 상태입니다.");
