@@ -122,24 +122,10 @@
 
             <div class="memo-panel">
                 <h2>최근 메모</h2>
-
-                <div class="memo-card">
-                    <span class="category">공지</span>
-                    <h3>웹페이지 제작 과제</h3>
-                    <p>다음 주까지 프로젝트를 완성해야 한다.</p>
-                    <small>2026.11.30</small>
-                </div>
-
-                <div class="memo-card">
-                    <span class="category">수업 내용</span>
-                    <h3>HTML과 CSS</h3>
-                    <p>웹페이지의 구조와 디자인에 대해 배웠다.</p>
-                    <small>2026.11.29</small>
+                <div id="recentMemoList"></div>
                 </div>
 
             </div>
-
-        </div>
 
     </section>
 
@@ -169,6 +155,13 @@
     <!-- 과목 목록 -->
     <div id="subjectList" class="subject-list">
 
+    </div>
+
+    <div class="written-memos">
+        <h2 id="selectedSubjectTitle">과목별 메모</h2>
+        <div id="subjectMemoList" class="memo-list">
+            <p>과목 카드를 클릭하면 해당 과목의 메모가 표시됩니다.</p>
+        </div>
     </div>
 
 </section>

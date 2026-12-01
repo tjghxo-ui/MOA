@@ -199,7 +199,11 @@ nextMonthButton.addEventListener("click", function() {
 const subjectInput = document.getElementById("subjectInput");
 const addSubjectButton = document.getElementById("addSubjectButton");
 const subjectList = document.getElementById("subjectList");
+const selectedSubjectTitle = document.getElementById("selectedSubjectTitle");
+const subjectMemoList = document.getElementById("subjectMemoList");
 
+// 현재 선택된 과목 상태
+let selectedSubject = null;
 
 // 저장된 과목 불러오기
 let subjects = [];
@@ -213,9 +217,63 @@ try {
 
 // 과목 목록 저장하기
 function saveSubjects() {
-
     localStorage.setItem("moaSubjects", JSON.stringify(subjects));
+}
 
+
+// 선택한 과목의 메모 목록 화면에 표시하기
+function renderSubjectMemos() {
+    subjectMemoList.innerHTML = "";
+
+    // 선택된 과목이 없는 경우
+    if (!selectedSubject) {
+        selectedSubjectTitle.textContent = "과목별 메모";
+        const message = document.createElement("p");
+        message.textContent = "과목 카드를 클릭하면 해당 과목의 메모가 표시됩니다.";
+        subjectMemoList.appendChild(message);
+        return;
+    }
+
+    selectedSubjectTitle.textContent = selectedSubject + " 메모";
+
+    // 선택한 과목과 일치하는 메모 필터링
+    const filteredMemos = memos.filter(function(memo) {
+        return memo.subject === selectedSubject;
+    });
+
+    if (filteredMemos.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "이 과목에 작성된 메모가 없습니다.";
+        subjectMemoList.appendChild(emptyMessage);
+        return;
+    }
+
+    filteredMemos.forEach(function(memo) {
+        const card = document.createElement("div");
+        card.classList.add("memo-card");
+
+        const category = document.createElement("span");
+        category.textContent = memo.category;
+        category.classList.add("memo-category");
+
+        const title = document.createElement("h3");
+        title.textContent = memo.title;
+
+        const info = document.createElement("p");
+        info.textContent = memo.date + " | " + memo.subject;
+        info.classList.add("memo-info");
+
+        const content = document.createElement("p");
+        content.textContent = memo.content;
+        content.classList.add("memo-content");
+
+        card.appendChild(category);
+        card.appendChild(title);
+        card.appendChild(info);
+        card.appendChild(content);
+
+        subjectMemoList.appendChild(card);
+    });
 }
 
 
@@ -243,6 +301,12 @@ function renderSubjects() {
         // 과목 카드 생성
         const card = document.createElement("div");
         card.classList.add("subject-card");
+        card.style.cursor = "pointer";
+
+        // 현재 선택된 과목 강조 표시
+        if (selectedSubject === subject) {
+            card.style.outline = "2px solid #4a6cf7";
+        }
 
         // 과목 이름
         const title = document.createElement("h3");
@@ -256,14 +320,43 @@ function renderSubjects() {
         deleteButton.type = "button";
 
         // 삭제 버튼 클릭 기능
-        deleteButton.addEventListener("click", function() {
+        deleteButton.addEventListener("click", function(event) {
+            event.stopPropagation(); // 카드 클릭 이벤트 중복 실행 방지
 
+            const confirmDelete = confirm(
+                "'" + subject + "' 과목을 삭제하면 해당 과목의 메모도 모두 삭제됩니다. 삭제할까요?"
+            );
+            if (!confirmDelete) return;
+
+            if (selectedSubject === subject) {
+                selectedSubject = null;
+            }
+
+            // 1. 과목 삭제 및 저장
             subjects.splice(index, 1);
-
             saveSubjects();
 
-            renderSubjects();
+            // 2. 삭제된 과목의 메모도 함께 제거 및 저장
+            memos = memos.filter(function(memo) {
+                return memo.subject !== subject;
+            });
+            saveMemos();
 
+            // 3. 화면 전체 동기화
+            renderSubjects();
+            renderSubjectMemos();
+            renderSubjectOptions();
+            renderMemos();
+            renderCalendar();
+            renderCalendarMemos();
+            renderRecentMemos();
+        });
+
+        // 과목 카드 클릭 시 해당 과목의 메모 표시
+        card.addEventListener("click", function() {
+            selectedSubject = subject;
+            renderSubjects();
+            renderSubjectMemos();
         });
 
         // 카드에 요소 추가
@@ -333,6 +426,7 @@ subjectInput.addEventListener("keydown", function(event) {
 
 // 처음 화면을 열었을 때 과목 목록 표시
 renderSubjects();
+
 // ==================================
 // 6단계: 메모 작성 기능
 // ==================================
@@ -515,6 +609,8 @@ function renderMemos() {
 
             renderMemos();
             renderCalendarMemos();
+            renderSubjectMemos();
+            renderRecentMemos(); //
 
         });
 
@@ -544,6 +640,8 @@ function renderMemos() {
             renderMemos();
             renderCalendar();
             renderCalendarMemos();
+            renderSubjectMemos();
+            renderRecentMemos(); //
 
         });
 
@@ -621,6 +719,8 @@ saveMemos();
 renderMemos();
 renderCalendar();
 renderCalendarMemos();
+renderSubjectMemos();
+renderRecentMemos(); //
 
 
 // 입력창 초기화
@@ -842,6 +942,53 @@ async function checkLoginStatus() {
 
 // 페이지가 열릴 때 로그인 상태 확인
 checkLoginStatus();
+renderSubjectMemos(); //
+
+// 최근 메모 목록 표시하기 (최신순 최대 3개)
+function renderRecentMemos() {
+    const recentMemoList = document.getElementById("recentMemoList");
+    if (!recentMemoList) return;
+
+    recentMemoList.innerHTML = "";
+
+    // 작성된 메모가 없는 경우
+    if (memos.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "아직 작성된 최근 메모가 없습니다.";
+        recentMemoList.appendChild(emptyMessage);
+        return;
+    }
+
+    // 가장 최근에 등록한 순서대로 최대 3개 가져오기
+    const recentMemos = memos.slice(-3).reverse();
+
+    recentMemos.forEach(function(memo) {
+        const card = document.createElement("div");
+        card.classList.add("memo-card");
+
+        const category = document.createElement("span");
+        category.textContent = memo.category;
+        category.classList.add("category");
+
+        const title = document.createElement("h3");
+        title.textContent = memo.title;
+
+        const content = document.createElement("p");
+        content.textContent = memo.content;
+
+        const date = document.createElement("small");
+        date.textContent = memo.date.replaceAll("-", ".") + " · " + memo.subject;
+
+        card.appendChild(category);
+        card.appendChild(title);
+        card.appendChild(content);
+        card.appendChild(date);
+
+        recentMemoList.appendChild(card);
+    });
+}
+
+renderRecentMemos();
 
 // Supabase 실제 통신 테스트
 async function testSupabaseConnection() {
