@@ -592,7 +592,8 @@ function renderMemos() {
 
             renderMemos();
             renderCalendarMemos();
-            renderSubjectMemos(); //
+            renderSubjectMemos();
+            renderRecentMemos(); //
 
         });
 
@@ -622,7 +623,8 @@ function renderMemos() {
             renderMemos();
             renderCalendar();
             renderCalendarMemos();
-            renderSubjectMemos(); //
+            renderSubjectMemos();
+            renderRecentMemos(); //
 
         });
 
@@ -700,7 +702,8 @@ saveMemos();
 renderMemos();
 renderCalendar();
 renderCalendarMemos();
-renderSubjectMemos(); //
+renderSubjectMemos();
+renderRecentMemos(); //
 
 
 // 입력창 초기화
@@ -835,6 +838,53 @@ function renderCalendarMemos() {
 renderCalendar();
 renderCalendarMemos();
 renderSubjectMemos(); //
+
+// 최근 메모 목록 표시하기 (최신순 최대 3개)
+function renderRecentMemos() {
+    const recentMemoList = document.getElementById("recentMemoList");
+    if (!recentMemoList) return;
+
+    recentMemoList.innerHTML = "";
+
+    // 작성된 메모가 없는 경우
+    if (memos.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "아직 작성된 최근 메모가 없습니다.";
+        recentMemoList.appendChild(emptyMessage);
+        return;
+    }
+
+    // 가장 최근에 등록한 순서대로 최대 3개 가져오기
+    const recentMemos = memos.slice(-3).reverse();
+
+    recentMemos.forEach(function(memo) {
+        const card = document.createElement("div");
+        card.classList.add("memo-card");
+
+        const category = document.createElement("span");
+        category.textContent = memo.category;
+        category.classList.add("category");
+
+        const title = document.createElement("h3");
+        title.textContent = memo.title;
+
+        const content = document.createElement("p");
+        content.textContent = memo.content;
+
+        const date = document.createElement("small");
+        date.textContent = memo.date.replaceAll("-", ".") + " · " + memo.subject;
+
+        card.appendChild(category);
+        card.appendChild(title);
+        card.appendChild(content);
+        card.appendChild(date);
+
+        recentMemoList.appendChild(card);
+    });
+}
+
+renderRecentMemos();
+
 // Supabase 실제 통신 테스트
 async function testSupabaseConnection() {
     const { data, error } = await supabaseClient
