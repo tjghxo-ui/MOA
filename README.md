@@ -7,7 +7,10 @@
   - **최근 메모 요약**: 대시보드 우측 패널에서 가장 최근에 작성한 메모 3건 자동 표시
   - **과목별 메모 필터링 (`과목별`)**: 수강 중인 과목을 등록/삭제하고, 과목 카드를 클릭해 해당 과목의 메모만 모아보기 (과목 삭제 시 확인창과 함께 연관 메모 일괄 삭제 연동)
   - **메모 작성 및 관리 (`메모 작성`)**: 제목, 날짜, 과목, 카테고리(수업 내용·공지·과제·휴강), 내용을 입력해 메모 등록·수정·삭제 (`localStorage` 영구 저장)
-- **기술 스택**: HTML5, CSS3, Vanilla JavaScript (ES6+), Browser `localStorage`, Supabase (연동 테스트 진행 중)
+  - **계정 인증 및 접근 제어:** Supabase Auth 기반 이메일 회원가입·로그인·로그아웃 및 비로그인 시 본문 영역 접근 제한
+- **강의 개설 및 초대 코드 공유 (`내 강의`):** 새로운 강의 개설 시 고유 초대 코드 발급 및 8자리 초대 코드를 통한 수강생 강의 참여
+- **실시간 클라우드 DB 연동:** `localStorage` 임시 저장 방식에서 Supabase DB(`courses`, `subjects`, `memos`) 연동으로 고도화하여 참여 강의별 과목·메모 실시간 동기화 및 본인 작성 메모 인라인 수정/삭제 지원
+- **기술 스택**: HTML5, CSS3, Vanilla JavaScript (ES6+), Browser `localStorage`, Supabase
 
 ---
 
@@ -33,6 +36,9 @@
 | **PR #8** | `codefix` | `어긋난 div 삭제` — `index.html` 내 불필요하게 중첩된 닫는 `<div>` 태그 정리 | Merged |
 | **Issue #9 / PR #10** | `subjectdel-memo` | `등록된 과목 삭제 시 메모 처리` — 과목 삭제 시 확인창 표시 및 해당 과목에 속한 메모 데이터 일괄 삭제·화면 동기화 | Closed / Merged |
 | **PR #11** | `docs/readme` | `docs: 프로젝트 소개 및 협업 프로세스 README 작성` — 프로젝트 문서화 | Merged |
+| — | **PR #12** | `sign-in-1` | Supabase Auth 기반 이메일 회원가입·로그인·로그아웃 기능 연동 및 `script.js` 병합 충돌 해결 |
+| — | **PR #13** | `fix/auth-layout` | 로그인 상태에 따른 `#mainContent`·`로그아웃` 버튼 표시 동기화 및 병합 후 달력 월 이동 로직 복구 |
+| — | **PR #14** | `feat/courses-db` (또는 조원 브랜치명) | `내 강의` 개설·8자리 초대 코드 참여 기능 추가, `localStorage`에서 Supabase DB(`courses`, `subjects`, `memos`)로 저장소 완전 전환 및 본인 메모 인라인 수정/삭제 구현 |
 
 ---
 
