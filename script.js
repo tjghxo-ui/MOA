@@ -163,7 +163,7 @@ dateButton.addEventListener("click", function() {
 // 이전 달 버튼
 prevMonthButton.addEventListener("click", function() {
 
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+    currentDate.setMonth(currentDate.getMonth() - 1);
 
     selectedDate = null;
 
@@ -178,7 +178,7 @@ prevMonthButton.addEventListener("click", function() {
 // 다음 달 버튼
 nextMonthButton.addEventListener("click", function() {
 
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+    currentDate.setMonth(currentDate.getMonth() + 1);
 
     selectedDate = null;
 
@@ -754,6 +754,95 @@ function renderCalendarMemos() {
 }
 renderCalendar();
 renderCalendarMemos();
+
+// 회원가입 기능
+async function signUp() {
+    const email = document.getElementById("authEmail").value;
+    const password = document.getElementById("authPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    const message = document.getElementById("authMessage");
+
+    if (error) {
+        message.textContent = error.message;
+    } else {
+        message.textContent = "회원가입 요청이 완료되었습니다. 이메일을 확인해 주세요.";
+    }
+}
+
+// 회원가입 버튼 연결
+document.getElementById("signUpButton").addEventListener("click", signUp);
+
+// 로그인 기능
+async function login() {
+    const email = document.getElementById("authEmail").value;
+    const password = document.getElementById("authPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    const message = document.getElementById("authMessage");
+
+    if (error) {
+        message.textContent = error.message;
+    } else {
+    message.textContent = "로그인 성공!";
+    console.log("로그인한 사용자:", data.user);
+
+    await checkLoginStatus();
+    }
+}
+
+// 로그인 버튼 연결
+document.getElementById("loginButton").addEventListener("click", login);
+
+// 로그아웃 기능
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    const message = document.getElementById("authMessage");
+
+    if (error) {
+        message.textContent = error.message;
+    } else {
+        message.textContent = "로그아웃되었습니다.";
+        checkLoginStatus();
+    }
+}
+
+// 로그아웃 버튼 연결
+document.getElementById("logoutButton").addEventListener("click", logout);
+
+// 로그인 상태에 따른 화면 관리
+async function checkLoginStatus() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    const authSection = document.getElementById("authSection");
+    const mainContent = document.getElementById("mainContent");
+
+    if (error || !data.user) {
+        authSection.style.display = "block";
+        mainContent.style.display = "none";
+
+        console.log("로그인되지 않은 상태입니다.");
+        return;
+    }
+
+    authSection.style.display = "none";
+    mainContent.style.display = "block";
+
+    console.log("현재 로그인된 사용자:", data.user.email);
+}
+
+// 페이지가 열릴 때 로그인 상태 확인
+checkLoginStatus();
+
 // Supabase 실제 통신 테스트
 async function testSupabaseConnection() {
     const { data, error } = await supabaseClient
