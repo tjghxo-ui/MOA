@@ -1,0 +1,528 @@
+/* 전체 페이지 기본 설정 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background-color: #f8f7fc;
+    color: #333333;
+}
+
+/* 색상 변수 */
+:root {
+    --main-color: #9277d5;
+    --main-light: #eee9fa;
+    --background-color: #f8f7fc;
+    --text-color: #333333;
+    --sub-text-color: #888888;
+    --white: #ffffff;
+}
+/* 상단 메뉴 */
+.header {
+    height: 75px;
+    background-color: var(--white);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* 로고 */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--main-color);
+}
+
+/* 메뉴 영역 */
+.navigation {
+    display: flex;
+    gap: 35px;
+}
+
+/* 메뉴 글자 */
+.navigation a {
+    text-decoration: none;
+    color: var(--sub-text-color);
+    font-size: 15px;
+}
+
+/* 선택된 메뉴 */
+.navigation a.active {
+    color: var(--main-color);
+    font-weight: bold;
+}
+/* 메인 콘텐츠 영역 */
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 0;
+}
+
+/* 환영 문구 */
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: var(--sub-text-color);
+    font-size: 16px;
+    margin: 0;
+}
+/* 달력과 메모 영역 */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* 각 영역의 공통 디자인 */
+.calendar-panel,
+.memo-panel {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.calendar-panel h2,
+.memo-panel h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* 달력 자리 */
+.calendar-placeholder {
+    height: 300px;
+    background-color: var(--main-light);
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--main-color);
+    margin-top: 20px;
+}
+
+/* 메모 카드 */
+.memo-card {
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+/* 메모 카테고리 */
+.category {
+    display: inline-block;
+    background-color: var(--main-light);
+    color: var(--main-color);
+
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* 메모 제목 */
+.memo-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+/* 메모 내용 */
+.memo-card p {
+    color: var(--sub-text-color);
+    font-size: 14px;
+}
+
+/* 메모 날짜 */
+.memo-card small {
+    color: #aaaaaa;
+}
+/* 모바일 화면 대응 */
+@media (max-width: 700px) {
+
+    .header {
+        padding: 0 5%;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+}
+/* 화면 전환 */
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+/* 달력 상단 */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* 이전 달, 다음 달 버튼 */
+.calendar-header button {
+    border: none;
+    background-color: var(--main-light);
+    color: var(--main-color);
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* 달력 전체 격자 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+/* 요일 */
+.calendar-days {
+    margin-bottom: 10px;
+    text-align: center;
+    color: var(--sub-text-color);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 날짜 버튼 */
+.calendar-date {
+    border: none;
+    background-color: transparent;
+    min-height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* 날짜에 마우스를 올렸을 때 */
+.calendar-date:hover {
+    background-color: var(--main-light);
+}
+
+/* 선택한 날짜 */
+.calendar-date.selected {
+    background-color: var(--main-color);
+    color: white;
+    font-weight: bold;
+}
+
+/* 선택한 날짜 안내 */
+.selected-date {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: var(--main-light);
+    border-radius: 10px;
+    color: var(--main-color);
+    font-size: 14px;
+}
+/* 과목 화면 제목 */
+.subject-header {
+    margin-bottom: 25px;
+}
+
+.subject-header h2 {
+    margin-bottom: 8px;
+}
+
+.subject-header p {
+    color: var(--sub-text-color);
+}
+
+/* 과목 추가 입력 영역 */
+.subject-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* 과목 이름 입력창 */
+.subject-input-area input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 0;
+}
+
+/* 과목 추가 버튼 */
+.subject-input-area button {
+    background-color: var(--main-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* 과목 목록 */
+.subject-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* 과목 카드 */
+.subject-card {
+    background-color: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* 과목 이름 */
+.subject-card h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+/* 과목 삭제 버튼 */
+.delete-subject {
+    background-color: #f5eeee;
+    color: #bd6666;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+/* 모바일 대응 */
+@media (max-width: 700px) {
+
+    .subject-list {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-input-area {
+        flex-direction: column;
+    }
+
+    .subject-input-area button {
+        padding: 12px;
+    }
+
+}
+/* 메모 작성 화면 제목 */
+.write-header {
+    margin-bottom: 25px;
+}
+
+.write-header p {
+    color: var(--sub-text-color);
+}
+
+/* 메모 입력 영역 */
+.memo-form {
+    background-color: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+/* 입력 항목 하나의 영역 */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+/* 입력 항목 이름 */
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 입력창과 선택창 */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+/* 내용 입력창 */
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* 메모 등록 버튼 */
+#addMemoButton {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--main-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 버튼에 마우스를 올렸을 때 */
+#addMemoButton:hover {
+    opacity: 0.9;
+}
+
+/* 작성한 메모 영역 */
+.written-memos h2 {
+    margin-bottom: 15px;
+}
+
+/* 메모 목록 */
+.memo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* 메모 카드 */
+.memo-card {
+    background-color: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* 메모 카드 제목 */
+.memo-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* 메모 종류 표시 */
+.memo-category {
+    display: inline-block;
+    padding: 5px 9px;
+    background-color: var(--main-light);
+    color: var(--main-color);
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/* 메모 카드의 날짜와 과목 */
+.memo-info {
+    color: var(--sub-text-color);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* 메모 내용 */
+.memo-content {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* 화면이 좁을 때 */
+@media (max-width: 700px) {
+
+    .memo-list {
+        grid-template-columns: 1fr;
+    }
+
+    .memo-form {
+        padding: 18px;
+    }
+
+}
+/* 달력 아래의 메모 영역 */
+.calendar-memos {
+    margin-top: 25px;
+}
+
+/* 메모 영역 제목 */
+.calendar-memos h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+/* 날짜별 메모 카드 */
+.calendar-memo-card {
+    background-color: white;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+/* 날짜별 메모 제목 */
+.calendar-memo-card h4 {
+    margin: 8px 0;
+}
+
+/* 날짜별 메모 내용 */
+.calendar-memo-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* 메모가 없는 경우 */
+.no-calendar-memo {
+    color: var(--sub-text-color);
+    font-size: 14px;
+}
+/* 메모가 작성된 날짜 */
+.calendar-date.has-memo::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    background-color: var(--main-color);
+    border-radius: 50%;
+    margin: 3px auto 0;
+}

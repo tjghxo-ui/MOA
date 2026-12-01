@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모아 - 강의 메모</title>
+
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JavaScript 파일 연결 -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">모아</div>
+
+<nav class="navigation">
+    <a href="#" class="active" data-view="calendar">달력</a>
+    <a href="#" data-view="subjects">과목별</a>
+    <a href="#" data-view="write">메모 작성</a>
+</nav>
+    </header>
+
+<main class="container">
+
+    <!-- 공통 환영 문구 -->
+    <section class="welcome">
+        <h1>오늘의 강의도 모아!</h1>
+        <p>강의 공지와 수업 메모를 한곳에 모아보세요.</p>
+    </section>
+
+    <!-- 달력 화면 -->
+    <section id="calendarView" class="view active">
+
+        <div class="dashboard">
+
+<div class="calendar-panel">
+
+    <h2>나의 강의 일정</h2>
+
+    <!-- 연도와 월, 이동 버튼 -->
+    <div class="calendar-header">
+
+        <button id="prevMonth">〈</button>
+
+        <h3 id="currentMonth">2026년 11월</h3>
+
+        <button id="nextMonth">〉</button>
+
+    </div>
+
+    <!-- 요일 -->
+    <div class="calendar-grid calendar-days">
+        <div>일</div>
+        <div>월</div>
+        <div>화</div>
+        <div>수</div>
+        <div>목</div>
+        <div>금</div>
+        <div>토</div>
+    </div>
+
+    <!-- 실제 날짜가 들어갈 공간 -->
+    <div id="calendarDates" class="calendar-grid">
+    </div>
+
+    <!-- 선택한 날짜 표시 -->
+    <div class="selected-date">
+        선택한 날짜: <span id="selectedDate">날짜를 선택해주세요.</span>
+    </div>
+    <!-- 선택한 날짜의 메모 -->
+    <div class="calendar-memos">
+
+        <h3>해당 날짜의 메모</h3>
+
+        <div id="calendarMemoList">
+
+        </div>
+
+    </div>
+
+
+            </div>
+
+            <div class="memo-panel">
+                <h2>최근 메모</h2>
+
+                <div class="memo-card">
+                    <span class="category">공지</span>
+                    <h3>웹페이지 제작 과제</h3>
+                    <p>다음 주까지 프로젝트를 완성해야 한다.</p>
+                    <small>2026.11.30</small>
+                </div>
+
+                <div class="memo-card">
+                    <span class="category">수업 내용</span>
+                    <h3>HTML과 CSS</h3>
+                    <p>웹페이지의 구조와 디자인에 대해 배웠다.</p>
+                    <small>2026.11.29</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 과목별 화면 -->
+<section id="subjectsView" class="view">
+
+    <div class="subject-header">
+        <h2>나의 과목</h2>
+        <p>수강 중인 과목을 관리해 보세요.</p>
+    </div>
+
+    <!-- 과목 추가 입력 -->
+    <div class="subject-input-area">
+
+        <input
+            type="text"
+            id="subjectInput"
+            placeholder="새로운 과목 이름을 입력하세요."
+        >
+
+        <button id="addSubjectButton">
+            과목 추가
+        </button>
+
+    </div>
+
+    <!-- 과목 목록 -->
+    <div id="subjectList" class="subject-list">
+
+    </div>
+
+</section>
+
+    <!-- 메모 작성 화면 -->
+<section id="writeView" class="view">
+
+    <div class="write-header">
+        <h2>새 메모 작성</h2>
+        <p>수업과 관련된 내용을 기록해 보세요.</p>
+    </div>
+
+    <!-- 메모 작성 영역 -->
+    <div class="memo-form">
+
+        <!-- 메모 제목 -->
+        <div class="form-group">
+            <label for="memoTitle">제목</label>
+            <input
+                type="text"
+                id="memoTitle"
+                placeholder="메모 제목을 입력하세요."
+            >
+        </div>
+
+        <!-- 날짜 선택 -->
+        <div class="form-group">
+            <label for="memoDate">날짜</label>
+            <input
+                type="date"
+                id="memoDate"
+            >
+        </div>
+
+        <!-- 과목 선택 -->
+        <div class="form-group">
+            <label for="memoSubject">과목</label>
+            <select id="memoSubject">
+                <option value="">과목을 선택하세요.</option>
+            </select>
+        </div>
+
+        <!-- 메모 종류 선택 -->
+        <div class="form-group">
+            <label for="memoCategory">메모 종류</label>
+            <select id="memoCategory">
+                <option value="수업 내용">수업 내용</option>
+                <option value="공지">공지</option>
+                <option value="과제">과제</option>
+                <option value="휴강">휴강</option>
+            </select>
+        </div>
+
+        <!-- 메모 내용 -->
+        <div class="form-group">
+            <label for="memoContent">내용</label>
+            <textarea
+                id="memoContent"
+                rows="7"
+                placeholder="기록할 내용을 입력하세요."
+            ></textarea>
+        </div>
+
+        <!-- 작성 버튼 -->
+        <button id="addMemoButton" type="button">
+            메모 등록
+        </button>
+
+    </div>
+
+    <!-- 작성한 메모 목록 -->
+    <div class="written-memos">
+        <h2>작성한 메모</h2>
+        <div id="memoList" class="memo-list">
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+</body>
+</html>
