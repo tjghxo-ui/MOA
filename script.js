@@ -323,16 +323,33 @@ function renderSubjects() {
         deleteButton.addEventListener("click", function(event) {
             event.stopPropagation(); // 카드 클릭 이벤트 중복 실행 방지
 
+            const confirmDelete = confirm(
+                "'" + subject + "' 과목을 삭제하면 해당 과목의 메모도 모두 삭제됩니다. 삭제할까요?"
+            );
+            if (!confirmDelete) return;
+
             if (selectedSubject === subject) {
                 selectedSubject = null;
             }
 
+            // 1. 과목 삭제 및 저장
             subjects.splice(index, 1);
-
             saveSubjects();
 
+            // 2. 삭제된 과목의 메모도 함께 제거 및 저장
+            memos = memos.filter(function(memo) {
+                return memo.subject !== subject;
+            });
+            saveMemos();
+
+            // 3. 화면 전체 동기화
             renderSubjects();
             renderSubjectMemos();
+            renderSubjectOptions();
+            renderMemos();
+            renderCalendar();
+            renderCalendarMemos();
+            renderRecentMemos();
         });
 
         // 과목 카드 클릭 시 해당 과목의 메모 표시
