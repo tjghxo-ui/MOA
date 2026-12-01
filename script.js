@@ -952,12 +952,71 @@ function renderCourses() {
         status.textContent = "참여 중";
         status.style.color = "#9277d5";
 
+        // 강의 탈퇴 버튼
+        const leaveButton = document.createElement("button");
+        leaveButton.textContent = "강의 탈퇴";
+        leaveButton.classList.add("leave-course-button");
+
+        leaveButton.addEventListener("click", async function() {
+            leaveButton.disabled = true;
+
+            try {
+                await leaveCourse(course);
+            } finally {
+                leaveButton.disabled = false;
+            }
+        });
+
         card.appendChild(title);
         card.appendChild(code);
         card.appendChild(status);
+        card.appendChild(leaveButton);
 
         courseList.appendChild(card);
     });
+}
+
+// 강의 탈퇴 기능
+async function leaveCourse(course) {
+    if (!currentUser) {
+        alert("로그인이 필요합니다.");
+        return;
+    }
+
+    const confirmed = confirm(
+        course.name + " 강의에서 탈퇴하시겠습니까?\n" +
+        "기존에 작성한 메모는 삭제되지 않습니다."
+    );
+
+    if (!confirmed) return;
+
+    const userId = currentUser.id;
+
+    const { data, error } = await supabaseClient.rpc(
+        "leave_course",
+        { target_course_id: course.id }
+    );
+
+    if (error) {
+        alert("강의 탈퇴 실패: " + error.message);
+        return;
+    }
+
+    if (currentUser?.id !== userId) return;
+
+    // 탈퇴한 강의 즉시 목록에서 제거
+    courses = courses.filter(
+        item => item.id !== course.id
+    );
+
+    renderCourses();
+    await loadCourseData();
+
+    courseMessage.textContent = data
+        ? "강의에서 탈퇴하였습니다."
+        : "이미 탈퇴한 강의입니다.";
+
+    await loadCourses();
 }
 
 // 새로운 강의 개설
@@ -974,15 +1033,13 @@ async function createCourse() {
         return;
     }
 
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
         .from("courses")
         .insert({
             name: name,
             created_by: currentUser.id
-        })
-        .select("id")
-        .single();
-
+        });
+        
     if (error) {
         courseMessage.textContent = error.message;
         return;

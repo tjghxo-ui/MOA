@@ -692,3 +692,24 @@ body {
     opacity: 0.6;
     cursor: default;
 }
+/* 강의 탈퇴 버튼 */
+
+.course-card .leave-course-button {
+    background-color: #f5eeee;
+    color: #bd6666;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.course-card .leave-course-button:hover {
+    background-color: #f0dddd;
+}
+
+.course-card .leave-course-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
