@@ -23,6 +23,7 @@
     <a href="#" class="active" data-view="calendar">달력</a>
     <a href="#" data-view="subjects">과목별</a>
     <a href="#" data-view="write">메모 작성</a>
+    <a href="#" data-view="courses">내 강의</a>
 </nav>
 
 <button id="logoutButton">로그아웃</button>
@@ -136,21 +137,6 @@
         <p>수강 중인 과목을 관리해 보세요.</p>
     </div>
 
-    <!-- 과목 추가 입력 -->
-    <div class="subject-input-area">
-
-        <input
-            type="text"
-            id="subjectInput"
-            placeholder="새로운 과목 이름을 입력하세요."
-        >
-
-        <button id="addSubjectButton">
-            과목 추가
-        </button>
-
-    </div>
-
     <!-- 과목 목록 -->
     <div id="subjectList" class="subject-list">
 
@@ -236,6 +222,56 @@
         <h2>작성한 메모</h2>
         <div id="memoList" class="memo-list">
         </div>
+    </div>
+
+</section>
+<!-- 강의 관리 화면 -->
+<section id="coursesView" class="view">
+
+    <div class="subject-header">
+        <h2>내 강의</h2>
+        <p>강의를 개설하거나 초대 코드로 참여해 보세요.</p>
+    </div>
+
+    <div class="course-management">
+
+        <!-- 강의 개설 -->
+        <div class="course-panel">
+            <h3>새로운 강의 개설</h3>
+            <input
+                type="text"
+                id="courseNameInput"
+                placeholder="강의 이름을 입력하세요."
+            >
+            <button id="createCourseButton" type="button">
+                강의 개설
+            </button>
+        </div>
+
+        <!-- 강의 참여 -->
+        <div class="course-panel">
+            <h3>초대 코드로 참여</h3>
+            <input
+                type="text"
+                id="inviteCodeInput"
+                maxlength="8"
+                placeholder="8자리 초대 코드 입력"
+            >
+            <button id="joinCourseButton" type="button">
+                강의 참여
+            </button>
+        </div>
+
+    </div>
+
+    <p id="courseMessage" role="status"></p>
+
+    
+    <!-- 등록된 강의 목록 -->
+    <h2>등록된 강의</h2>
+
+    <div id="courseList" class="course-list">
+        <p>아직 등록된 강의가 없습니다.</p>
     </div>
 
 </section>
