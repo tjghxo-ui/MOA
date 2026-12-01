@@ -32,7 +32,7 @@
 | **Issue #6 / PR #7** | `feat/3-recent-memos` | `feat: 최근 메모 패널에 실제 최신 메모 목록 연동` — 하드코딩된 예시 카드 제거 및 실제 최신 메모 3건 표시 | Closed / Merged |
 | **PR #8** | `codefix` | `어긋난 div 삭제` — `index.html` 내 불필요하게 중첩된 닫는 `<div>` 태그 정리 | Merged |
 | **Issue #9 / PR #10** | `subjectdel-memo` | `등록된 과목 삭제 시 메모 처리` — 과목 삭제 시 확인창 표시 및 해당 과목에 속한 메모 데이터 일괄 삭제·화면 동기화 | Closed / Merged |
-| **PR #11** *(예정)* | `docs/readme` | `docs: 프로젝트 소개 및 협업 프로세스 README 작성` — 프로젝트 문서화 | Merged |
+| **PR #11** | `docs/readme` | `docs: 프로젝트 소개 및 협업 프로세스 README 작성` — 프로젝트 문서화 | Merged |
 
 ---
 
